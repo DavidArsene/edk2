@@ -32,7 +32,7 @@
   Hash/CryptSha256.c
   Hash/CryptSha512.c
   Hash/CryptParallelHashNull.c
-  Hash/CryptSm3.c
+  Hash/CryptSm3Null.c
   Hmac/CryptHmac.c
   Kdf/CryptHkdf.c
   Cipher/CryptAes.c
@@ -73,7 +73,6 @@
   MemoryAllocationLib
   DebugLib
   MbedTlsLib
-  OpensslLib
   PrintLib
   RngLib
 

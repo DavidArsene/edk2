@@ -29,13 +29,21 @@
   # Defines for default states.  These can be changed on the command line.
   # -D FLAG=VALUE
   #
-  DEFINE SECURE_BOOT_ENABLE      = FALSE
+  DEFINE SECURE_BOOT_ENABLE      = TRUE
   DEFINE SMM_REQUIRE             = FALSE
-  DEFINE QEMU_PV_VARS            = FALSE
-  DEFINE STANDALONE_MM_ENABLE    = FALSE
+  DEFINE QEMU_PV_VARS            = TRUE
+  DEFINE STANDALONE_MM_ENABLE    = TRUE
   DEFINE SOURCE_DEBUG_ENABLE     = FALSE
   DEFINE CC_MEASUREMENT_ENABLE   = TRUE
   DEFINE DEBUG_TO_MEM            = FALSE
+
+  # See UefiPayloadPkg.dsc for the original implementations.
+  DEFINE LVGL_ENABLE             = TRUE
+  DEFINE BOOTSPLASH_IMAGE        = FALSE
+  DEFINE PS2_KEYBOARD_ENABLE     = FALSE
+  DEFINE PS2_MOUSE_ENABLE        = FALSE
+  DEFINE SIO_BUS_ENABLE          = FALSE
+
 
 !include OvmfPkg/Include/Dsc/OvmfTpmDefines.dsc.inc
 
@@ -48,12 +56,12 @@
   # Network definition
   #
   DEFINE NETWORK_TLS_ENABLE             = FALSE
-  DEFINE NETWORK_IP6_ENABLE             = FALSE
-  DEFINE NETWORK_HTTP_BOOT_ENABLE       = FALSE
+  DEFINE NETWORK_IP6_ENABLE             = TRUE
+  DEFINE NETWORK_HTTP_BOOT_ENABLE       = TRUE
   DEFINE NETWORK_ALLOW_HTTP_CONNECTIONS = TRUE
-  DEFINE NETWORK_ISCSI_ENABLE           = TRUE
+  DEFINE NETWORK_ISCSI_ENABLE           = FALSE
   DEFINE NETWORK_ISCSI_DEFAULT_ENABLE   = FALSE
-  DEFINE NETWORK_PXE_BOOT_ENABLE        = TRUE
+  DEFINE NETWORK_PXE_BOOT_ENABLE        = FALSE
 
 !include NetworkPkg/NetworkDefines.dsc.inc
 
@@ -96,6 +104,12 @@
 !if $(TOOL_CHAIN_TAG) != "XCODE5" && $(TOOL_CHAIN_TAG) != "CLANGPDB"
   GCC:*_*_*_CC_FLAGS                   = -mno-mmx -mno-sse
 !endif
+
+!if $(LVGL_ENABLE) == TRUE
+  GCC:*_*_*_CC_FLAGS             = -Wno-format
+  MSFT:*_*_*_CC_FLAGS            = /wd4244 /wd4204 /wd4389 /wd4221 /wd4800 /wd4267 /wd4018 /wd4047 /wd4245 /wd4003 /wd4702 /wd4718 /wd4706 /wd4819 /wd4028 /wd5287 /GL-
+!endif
+
 !if $(SOURCE_DEBUG_ENABLE) == TRUE
   MSFT:*_*_X64_GENFW_FLAGS  = --keepexceptiontable
   GCC:*_*_X64_GENFW_FLAGS   = --keepexceptiontable
@@ -148,6 +162,11 @@
 ################################################################################
 
 !include MdePkg/MdeLibs.dsc.inc
+
+[Packages]
+!if $(LVGL_ENABLE) == TRUE
+  LvglPkg/LvglPkg.dec
+!endif
 
 [LibraryClasses]
   GptLib|MdeModulePkg/Library/GptLib/GptLib.inf
@@ -255,6 +274,12 @@
   VariablePolicyLib|MdeModulePkg/Library/VariablePolicyLib/VariablePolicyLib.inf
   VariablePolicyHelperLib|MdeModulePkg/Library/VariablePolicyHelperLib/VariablePolicyHelperLib.inf
   VariableFlashInfoLib|MdeModulePkg/Library/BaseVariableFlashInfoLib/BaseVariableFlashInfoLib.inf
+
+!if $(LVGL_ENABLE) == TRUE
+  LvglLib|LvglPkg/Library/LvglLib/LvglLib.inf
+  LvglThemeLib|LvglPkg/Library/LvglThemeLib/LvglThemeLib.inf
+  LvglUiConfigLib|LvglPkg/Library/LvglUiConfigLib/LvglUiConfigLib.inf
+!endif
 
   #
   # Network libraries
@@ -585,6 +610,8 @@
 !endif
   gEfiMdeModulePkgTokenSpaceGuid.PcdPeiMemoryBinsEnable|TRUE
 
+  gEfiMdeModulePkgTokenSpaceGuid.PcdUiAppFrontPageBatteryToConOut|!$(LVGL_ENABLE)
+
 [PcdsFixedAtBuild]
   gEfiMdeModulePkgTokenSpaceGuid.PcdStatusCodeMemorySize|1
 !if $(SMM_REQUIRE) == FALSE
@@ -686,6 +713,16 @@
   gUefiCpuPkgTokenSpaceGuid.PcdCpuSmmStackSize|0x4000
 !endif
 
+!if $(LVGL_ENABLE) == TRUE
+  #
+  # LvglDisplayEngineDxe chrome overrides.
+  #
+  gLvglPkgTokenSpaceGuid.PcdLvglHelpPaneWidthPct|25
+  gLvglPkgTokenSpaceGuid.PcdLvglAptioHeaderTitle|"OVMF Firmware Setup"
+  gLvglPkgTokenSpaceGuid.PcdLvglAptioHeaderVendor|"David"
+  gLvglPkgTokenSpaceGuid.PcdLvglAptioSubtitleShowsDeviceModel|TRUE
+!endif
+
   # Point to the MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
   gEfiMdeModulePkgTokenSpaceGuid.PcdBootManagerMenuFile|{ 0xdc, 0x5b, 0xc2, 0xee, 0xf2, 0x67, 0x95, 0x4d, 0xb1, 0xd5, 0xf8, 0x1b, 0x20, 0x39, 0xd1, 0x1d }
   #
@@ -728,10 +765,10 @@
   gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|0
 
   # Set video resolution for text setup.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdSetupVideoHorizontalResolution|640
-  gEfiMdeModulePkgTokenSpaceGuid.PcdSetupVideoVerticalResolution|480
+  gEfiMdeModulePkgTokenSpaceGuid.PcdSetupVideoHorizontalResolution|1920
+  gEfiMdeModulePkgTokenSpaceGuid.PcdSetupVideoVerticalResolution|1080
 
-  gEfiMdeModulePkgTokenSpaceGuid.PcdSmbiosVersion|0x0208
+  gEfiMdeModulePkgTokenSpaceGuid.PcdSmbiosVersion|0x0209
   gEfiMdeModulePkgTokenSpaceGuid.PcdSmbiosDocRev|0x0
   gUefiOvmfPkgTokenSpaceGuid.PcdQemuSmbiosValidated|FALSE
 
@@ -739,7 +776,7 @@
   gEfiMdeModulePkgTokenSpaceGuid.PcdSetNxForStack|FALSE
 
   # UefiCpuPkg PCDs related to initial AP bringup and general AP management.
-  gUefiCpuPkgTokenSpaceGuid.PcdCpuMaxLogicalProcessorNumber|64
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuMaxLogicalProcessorNumber|1
   gUefiCpuPkgTokenSpaceGuid.PcdCpuBootLogicalProcessorNumber|0
 
   # Set memory encryption mask
@@ -941,7 +978,9 @@
     <LibraryClasses>
       XenPlatformLib|OvmfPkg/Library/XenPlatformLib/XenPlatformLib.inf
   }
+!if $(BOOTSPLASH_IMAGE)
   MdeModulePkg/Logo/LogoDxe.inf
+!endif
   MdeModulePkg/Application/UiApp/UiApp.inf {
     <LibraryClasses>
       NULL|MdeModulePkg/Library/DeviceManagerUiLib/DeviceManagerUiLib.inf
@@ -994,7 +1033,13 @@
   MdeModulePkg/Bus/Pci/CxlDxe/CxlDxe.inf
   MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe.inf
   MdeModulePkg/Universal/SetupBrowserDxe/SetupBrowserDxe.inf
+!if $(LVGL_ENABLE) == TRUE
+  LvglPkg/LvglDisplayEngineDxe/LvglDisplayEngineDxe.inf
+  LvglPkg/LvglSetupDxe/LvglSetupDxe.inf
+  MdeModulePkg/Bus/Usb/UsbMouseAbsolutePointerDxe/UsbMouseAbsolutePointerDxe.inf
+!else
   MdeModulePkg/Universal/DisplayEngineDxe/DisplayEngineDxe.inf
+!endif
   MdeModulePkg/Universal/Acpi/S3SaveStateDxe/S3SaveStateDxe.inf
 
   OvmfPkg/QemuVideoDxe/QemuVideoDxe.inf
@@ -1005,9 +1050,16 @@
   #
   # ISA Support
   #
+!if $(SIO_BUS_ENABLE) == TRUE
   OvmfPkg/SioBusDxe/SioBusDxe.inf
   MdeModulePkg/Bus/Pci/PciSioSerialDxe/PciSioSerialDxe.inf
+!endif
+!if $(PS2_KEYBOARD_ENABLE) == TRUE
   MdeModulePkg/Bus/Isa/Ps2KeyboardDxe/Ps2KeyboardDxe.inf
+!endif
+!if $(PS2_MOUSE_ENABLE) == TRUE
+  MdeModulePkg/Bus/Isa/Ps2MouseDxe/Ps2MouseDxe.inf
+!endif
 
   #
   # SMBIOS Support
@@ -1026,7 +1078,9 @@
 !if $(STANDALONE_MM_ENABLE) != TRUE
   MdeModulePkg/Universal/Acpi/BootScriptExecutorDxe/BootScriptExecutorDxe.inf
 !endif
+!if $(BOOTSPLASH_IMAGE)
   MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
+!endif
   OvmfPkg/WsmtDxe/WsmtDxe.inf
 
   #

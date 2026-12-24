@@ -868,7 +868,7 @@
   #   TRUE  - PeiCore will first search TE section from PEIM to load the image, if TE section is not found, then PeiCore will search PE section.<BR>
   #   FALSE - PeiCore will first search PE section from PEIM to load the image.<BR>
   # @Prompt PeiCore search TE section first.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdPeiCoreImageLoaderSearchTeSectionFirst|TRUE|BOOLEAN|0x00010044
+  gEfiMdeModulePkgTokenSpaceGuid.PcdPeiCoreImageLoaderSearchTeSectionFirst|FALSE|BOOLEAN|0x00010044
 
   ## Indicates if to turn off the support of legacy usb. So legacy usb device driver can not make use of SMI
   #  interrupt to access usb device in the case of absence of usb stack.
@@ -876,7 +876,7 @@
   #   TRUE  - Turn off usb legacy support.<BR>
   #   FALSE - Does not turn off usb legacy support.<BR>
   # @Prompt Turn off USB legacy support.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdTurnOffUsbLegacySupport|FALSE|BOOLEAN|0x00010047
+  gEfiMdeModulePkgTokenSpaceGuid.PcdTurnOffUsbLegacySupport|TRUE|BOOLEAN|0x00010047
 
   ## Indicates if HiiImageProtocol will be installed.
   #  FALSE is for size reduction.<BR><BR>
@@ -1374,7 +1374,7 @@
   # The value is FALSE as default for compatibility that variable driver tries to reclaim variable space at ReadyToBoot event.<BR>
   # If the value is set to TRUE, variable driver tries to reclaim variable space at EndOfDxe event.<BR>
   # @Prompt Reclaim variable space at EndOfDxe.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdReclaimVariableSpaceAtEndOfDxe|FALSE|BOOLEAN|0x30000008
+  gEfiMdeModulePkgTokenSpaceGuid.PcdReclaimVariableSpaceAtEndOfDxe|TRUE|BOOLEAN|0x30000008
 
   ## The size of volatile buffer. This buffer is used to store VOLATILE attribute variables.
   # @Prompt Variable storage size.
@@ -1387,7 +1387,7 @@
   #   TRUE - VariablePolicy can be disabled by request through the interface (until interface is locked)
   #   FALSE - VariablePolicy interface will not accept requests to disable and is ALWAYS ON
   # @Prompt Allow VariablePolicy enforcement to be disabled.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAllowVariablePolicyEnforcementDisable|FALSE|BOOLEAN|0x30000020
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAllowVariablePolicyEnforcementDisable|TRUE|BOOLEAN|0x30000020
 
   ## FFS filename to find the ACPI tables.
   # @Prompt FFS name of ACPI tables storage.
@@ -1849,22 +1849,22 @@
   ## This PCD defines the Console output row. The default value is 25 according to UEFI spec.
   #  This PCD could be set to 0 then console output would be at max column and max row.
   # @Prompt Console output row.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdConOutRow|25|UINT32|0x40000006
+  gEfiMdeModulePkgTokenSpaceGuid.PcdConOutRow|0|UINT32|0x40000006
 
   ## This PCD defines the Console output column. The default value is 80 according to UEFI spec.
   #  This PCD could be set to 0 then console output would be at max column and max row.
   # @Prompt Console output column.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdConOutColumn|80|UINT32|0x40000007
+  gEfiMdeModulePkgTokenSpaceGuid.PcdConOutColumn|0|UINT32|0x40000007
 
   ## This PCD defines the video horizontal resolution.
   #  If this PCD is set to 0 then video resolution would be at highest resolution.
   # @Prompt Video horizontal resolution.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|800|UINT32|0x40000009
+  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|0|UINT32|0x40000009
 
   ## This PCD defines the video vertical resolution.
   #  If this PCD is set to 0 then video resolution would be at highest resolution.
   # @Prompt Video vertical resolution.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|600|UINT32|0x4000000a
+  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|0|UINT32|0x4000000a
 
   #  The 4 PCDs below are used to specify the video resolution and text mode of text setup.
   #  To make text setup work in this resolution, PcdVideoHorizontalResolution, PcdVideoVerticalResolution,
@@ -1994,19 +1994,19 @@
 
   ## Null-terminated Unicode string of the firmware vendor name that is the default name filled into the EFI System Table.
   # @Prompt Firmware vendor.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVendor|L"EDK II"|VOID*|0x00010050
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVendor|L"sus amogus"|VOID*|0x00010050
 
   ## Firmware revision that is the default revision filled into the EFI System Table.
   # @Prompt Firmware revision.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareRevision|0x00010000|UINT32|0x00010051
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareRevision|0x00010001|UINT32|0x00010051
 
   ## Null-terminated Unicode string that describes the firmware version.
   # @Prompt Firmware version string.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString|L""|VOID*|0x00010052
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString|L"David v1"|VOID*|0x00010052
 
   ## Null-terminated Unicode string that contains the date the firmware was released
   # @Prompt Firmware release data string.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareReleaseDateString|L""|VOID*|0x00010053
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareReleaseDateString|L"Today"|VOID*|0x00010053
 
   ## PcdStatusCodeMemorySize is used when PcdStatusCodeUseMemory is set to true.
   #  (PcdStatusCodeMemorySize * KBytes) is the total taken memory size.<BR><BR>
@@ -2166,7 +2166,7 @@
   #  BIT0 set indicates 32-bit entry point and table are produced.<BR>
   #  BIT1 set indicates 64-bit entry point and table are produced.<BR>
   # @Prompt The policy to produce SMBIOS entry point and table.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdSmbiosEntryPointProvideMethod|0x3|UINT32|0x00010069
+  gEfiMdeModulePkgTokenSpaceGuid.PcdSmbiosEntryPointProvideMethod|0x2|UINT32|0x00010069
 
   ## This PCD specifies the additional pad size in FPDT Basic Boot Performance Table for
   #  the extension FPDT boot records received after EndOfDxe and before ExitBootService.
@@ -2221,7 +2221,7 @@
 
   ## Default OEM ID for ACPI table creation, its length must be 0x6 bytes to follow ACPI specification.
   # @Prompt Default OEM ID for ACPI table creation.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemId|"INTEL "|VOID*|0x30001034
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemId|"DAVID "|VOID*|0x30001034
 
   ## Default OEM Table ID for ACPI table creation, it is "EDK2    ".
   #  According to ACPI specification, this field is particularly useful when
@@ -2229,7 +2229,7 @@
   #  The OEM assigns each dissimilar table a new OEM Table ID.
   #  This PCD is ignored for definition block.
   # @Prompt Default OEM Table ID for ACPI table creation.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x20202020324B4445|UINT64|0x30001035
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2020204449564144|UINT64|0x30001035
 
   ## Default OEM Revision for ACPI table creation.
   #  According to ACPI specification, for LoadTable() opcode, the OS can also
@@ -2348,7 +2348,7 @@
   #  105: This is the first revision to support 800-155 is related event, such as
   #       EV_EFI_PLATFORM_FIRMWARE_BLOB2 and EV_EFI_HANDOFF_TABLES2.
   # @Prompt TCG Platform Firmware Profile revision.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdTcgPfpMeasurementRevision|0|UINT32|0x00010077
+  gEfiMdeModulePkgTokenSpaceGuid.PcdTcgPfpMeasurementRevision|106|UINT32|0x00010077
 
   ## Specify whether to enable the state of SPDM device authentication and measurement.<BR><BR>
   #  0: Platform Firmware not supports SPDM device authentication and measurement.
@@ -2372,7 +2372,8 @@
   #   TRUE  - PCIe Resizable BAR Capability is supported.<BR>
   #   FALSE - PCIe Resizable BAR Capability is not supported.<BR>
   # @Prompt Enable PCIe Resizable BAR Capability support.
-  gEfiMdeModulePkgTokenSpaceGuid.PcdPcieResizableBarSupport|FALSE|BOOLEAN|0x10000024
+  # FIXME?
+  gEfiMdeModulePkgTokenSpaceGuid.PcdPcieResizableBarSupport|TRUE|BOOLEAN|0x10000024
 
   ## This PCD holds the shared bit mask for page table entries when Tdx is enabled.
   # @Prompt The shared bit mask when Intel Tdx is enabled.

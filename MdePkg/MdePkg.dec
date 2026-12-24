@@ -2324,7 +2324,7 @@
   #   0x02 - CPUID  (IA32/X64).<BR>
   #   Other - reserved
   # @Prompt Speculation Barrier Type.
-  gEfiMdePkgTokenSpaceGuid.PcdSpeculationBarrierType|0x01|UINT8|0x30001018
+  gEfiMdePkgTokenSpaceGuid.PcdSpeculationBarrierType|0x00|UINT8|0x30001018
 
   ## This PCD specifies the interrupt vector for stack cookie check failures
   gEfiMdePkgTokenSpaceGuid.PcdStackCookieExceptionVector|0x42|UINT8|0x30001019
@@ -2449,7 +2449,7 @@
   #  BIT1 - Enable Post Code with Description.<BR>
   # @Prompt Post Code Property.
   # @Expression  0x80000002 | (gEfiMdePkgTokenSpaceGuid.PcdPostCodePropertyMask & 0xFC) == 0
-  gEfiMdePkgTokenSpaceGuid.PcdPostCodePropertyMask|0|UINT8|0x0000000b
+  gEfiMdePkgTokenSpaceGuid.PcdPostCodePropertyMask|0x3|UINT8|0x0000000b
 
   ## The bit width of data to be written to Port80. The default value is 8.
   # @Prompt Port80 Data Width
